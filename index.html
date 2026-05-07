@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Facebook Content Performance | หงษ์ทองแก๊ส | 27 Mar–25 Apr 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#0a0d14;color:#e2e8f0;
+  font-family:'Sarabun',sans-serif;font-size:16px;line-height:1.6;
+  min-height:100vh;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ── CSS Variables ── */
+:root{
+  --bg:#0a0d14;--surface:#111722;--surface2:#161d2b;--border:#1e2940;
+  --accent:#f59e0b;--accent2:#3b82f6;--accent3:#10b981;
+  --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+  --up:#10b981;--down:#f43f5e;
+  --r:16px;--r-sm:10px;
+  --pad:clamp(14px,4vw,40px);
+}
+
+/* ── Layout ── */
+.report-header{
+  background:linear-gradient(135deg,#0f1929 0%,#111c35 50%,#0d1620 100%);
+  border-bottom:1px solid var(--border);
+  padding:clamp(20px,5vw,48px) var(--pad);
+  position:relative;overflow:hidden;
+}
+.report-header::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:280px;height:280px;
+  background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.brand-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;opacity:.9}
+.report-title{font-size:clamp(18px,4.5vw,32px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:6px}
+.report-period{font-size:clamp(14px,3vw,18px);color:var(--accent);font-weight:600;margin-bottom:16px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted2)}
+.meta-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+.report-body{max-width:1400px;margin:0 auto;padding:clamp(16px,4vw,40px) var(--pad)}
+
+/* ── Section ── */
+.section{margin-bottom:clamp(32px,6vw,48px)}
+.section-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-num{width:clamp(28px,5vw,36px);height:clamp(28px,5vw,36px);background:var(--accent);color:#000;font-weight:800;font-size:clamp(13px,2.5vw,16px);display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
+.section-title{font-size:clamp(15px,3.5vw,20px);font-weight:700;color:#fff}
+.section-sub{font-size:11px;color:var(--muted);margin-top:2px;font-family:'IBM Plex Mono',monospace}
+
+/* ── Section 1 Verdict ── */
+.verdict-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.verdict-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center}
+.verdict-icon{font-size:22px;margin-bottom:6px}
+.verdict-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.verdict-value{font-size:clamp(13px,2.5vw,17px);font-weight:700}
+.verdict-change{font-size:11px;margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}
+
+.exec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.exec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
+.exec-card.highlight{border-color:rgba(245,158,11,.3);background:linear-gradient(135deg,rgba(245,158,11,.05),var(--surface))}
+.exec-card h3{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'IBM Plex Mono',monospace}
+.exec-card p{font-size:clamp(13px,2.5vw,15px);color:var(--muted2);line-height:1.65}
+.exec-card strong{color:var(--text)}
+
+/* ── Section 2 KPI ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:clamp(14px,2.5vw,20px);position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi-card.views::before{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.kpi-card.engagement::before{background:linear-gradient(90deg,#3b82f6,#93c5fd)}
+.kpi-card.reach::before{background:linear-gradient(90deg,#10b981,#6ee7b7)}
+.kpi-card.followers::before{background:linear-gradient(90deg,#ec4899,#f9a8d4)}
+.kpi-card.inbox::before{background:linear-gradient(90deg,#8b5cf6,#c4b5fd)}
+.kpi-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-family:'IBM Plex Mono',monospace}
+.kpi-value{font-size:clamp(20px,4vw,28px);font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.kpi-change{font-size:12px;font-weight:600}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* ── Comparison Table ── */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.comparison-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.comparison-table thead tr{background:var(--surface2);border-bottom:2px solid var(--border)}
+.comparison-table th{padding:12px 14px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.comparison-table th:not(:first-child){text-align:right}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted2)}
+.comparison-table td:not(:first-child){text-align:right;font-family:'IBM Plex Mono',monospace}
+.comparison-table tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{color:var(--text);font-weight:500}
+.sub-row td{color:var(--muted);font-size:12px}
+.sub-row .row-label{padding-left:20px}
+.section-row td{background:rgba(245,158,11,.05);color:var(--accent);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding-top:14px}
+.badge-up{background:rgba(16,185,129,.15);color:var(--up);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-down{background:rgba(244,63,94,.15);color:var(--down);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-neutral{background:rgba(100,116,139,.2);color:var(--muted2);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+
+/* ── Section 3 Content Overview ── */
+.content-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.ct-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.ct-card h4{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.ct-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ct-name{font-size:13px;color:var(--muted2)}.ct-val{font-size:13px;font-weight:600;color:var(--text);font-family:'IBM Plex Mono',monospace}
+.bar-bg{background:var(--border);border-radius:4px;height:4px;overflow:hidden;margin-top:3px}
+.bar-fill{height:100%;border-radius:4px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.cmp-card h4{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ── Insight Box ── */
+.insight-box{background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(16,185,129,.04));border:1px solid rgba(59,130,246,.2);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-top:18px}
+.insight-box h4{font-size:12px;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.insight-box ul{list-style:none}
+.insight-box li{color:var(--muted2);font-size:clamp(13px,2.5vw,14px);padding:5px 0 5px 18px;position:relative;line-height:1.6}
+.insight-box li::before{content:'→';position:absolute;left:0;color:var(--accent2);font-weight:700}
+
+.formula-box{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.04)}
+.formula-box h4{color:var(--accent)}
+.formula-box2{border-color:rgba(16,185,129,.2);background:rgba(16,185,129,.04)}
+.formula-box2 h4{color:var(--accent3)}
+
+/* ── Content Cards (S4 & S5) ── */
+.cards-list{display:flex;flex-direction:column;gap:16px}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:clamp(16px,3vw,22px);
+}
+.card.gold{border-color:rgba(245,158,11,.45);background:linear-gradient(135deg,rgba(245,158,11,.06),var(--surface))}
+.card.silver{border-color:rgba(148,163,184,.35)}
+.card.bronze{border-color:rgba(180,93,9,.35)}
+
+/* card-top: rank + title + score in one row */
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.rank-num{width:clamp(34px,5vw,44px);height:clamp(34px,5vw,44px);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3vw,20px);font-weight:900;font-family:'IBM Plex Mono',monospace;flex-shrink:0}
+.card-title-area{flex:1;min-width:0}
+.card-title{font-size:clamp(13px,2.5vw,15px);font-weight:600;color:var(--text);line-height:1.45;margin-bottom:8px}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.t-type{background:rgba(59,130,246,.15);color:#93c5fd}
+.t-date{background:rgba(100,116,139,.2);color:var(--muted2)}
+.t-org{background:rgba(16,185,129,.15);color:#6ee7b7}
+
+/* Score box */
+.score-box{flex-shrink:0;text-align:center;width:clamp(60px,9vw,80px);border:2px solid;border-radius:12px;padding:6px 4px}
+.score-n{font-size:clamp(14px,2.5vw,20px);font-weight:800;font-family:'IBM Plex Mono',monospace;line-height:1}
+.score-pts{font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:2px}
+.score-lbl{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.3}
+
+/* Metrics grid — MOBILE FIRST: 2 cols, desktop: 4 cols */
+.metrics-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-bottom:14px;
+}
+.m-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;text-align:center}
+.m-val{font-size:clamp(13px,2.5vw,16px);font-weight:700;color:var(--text);font-family:'IBM Plex Mono',monospace;line-height:1.2}
+.m-lbl{font-size:clamp(9px,1.8vw,10px);color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;line-height:1.3}
+
+.why-box{background:rgba(255,255,255,.03);border-left:3px solid var(--border);padding:10px 14px;border-radius:0 8px 8px 0;font-size:clamp(12px,2.3vw,13px);color:var(--muted2);line-height:1.65;margin-bottom:12px}
+.fb-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:11px 16px;border-radius:10px;
+  background:linear-gradient(135deg,#1877f2,#145dbf);
+  color:#fff;font-weight:700;font-size:clamp(12px,2.5vw,14px);
+  font-family:'Sarabun',sans-serif;transition:opacity .2s;
+}
+.fb-btn:hover{opacity:.85}
+.fb-btn svg{flex-shrink:0}
+
+/* Score circles */
+.score-s{border-color:#f59e0b;color:#f59e0b}
+.score-a{border-color:#3b82f6;color:#3b82f6}
+.score-b{border-color:#10b981;color:#10b981}
+
+/* Footer */
+.report-footer{text-align:center;padding:clamp(20px,4vw,32px);border-top:1px solid var(--border);color:var(--muted);font-size:11px;font-family:'IBM Plex Mono',monospace}
+
+/* ══════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   Mobile-First: base = mobile
+   ══════════════════════════════════ */
+
+/* Tablet ≥ 640px */
+@media(min-width:640px){
+  .verdict-row{grid-template-columns:repeat(3,1fr)}
+  .exec-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .metrics-grid{grid-template-columns:repeat(3,1fr)}
+  .card-top{gap:14px}
+}
+
+/* Desktop ≥ 1024px */
+@media(min-width:1024px){
+  .kpi-grid{grid-template-columns:repeat(5,1fr)}
+  .content-type-grid{grid-template-columns:repeat(4,1fr)}
+  .metrics-grid{grid-template-columns:repeat(4,1fr)}
+  .exec-grid{grid-template-columns:repeat(2,1fr)}
+  .compare-grid{grid-template-columns:1fr 1fr}
+}
+
+/* Large Desktop ≥ 1280px */
+@media(min-width:1280px){
+  .metrics-grid{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ── Mobile overrides (max 639px) ── */
+@media(max-width:639px){
+  .verdict-row{grid-template-columns:1fr;gap:8px}
+  .exec-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .content-type-grid{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* card-top: stack rank+title vertically on tiny screens */
+  .card-top{flex-wrap:wrap}
+  .card-title-area{width:calc(100% - 56px - 12px)}
+  .score-box{width:56px}
+  
+  .section-row td{font-size:10px}
+  .comparison-table{font-size:11px}
+  .comparison-table th,.comparison-table td{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="brand-tag">📊 Social Media Performance Report</div>
+  <div class="report-title">หงษ์ทองแก๊ส — Facebook Content Performance</div>
+  <div class="report-period">27 มีนาคม — 25 เมษายน 2569</div>
+  <div class="report-meta">
+    <div class="meta-item"><div class="meta-dot"></div>เปรียบเทียบกับ 26 ก.พ.–27 มี.ค.69</div>
+    <div class="meta-item"><div class="meta-dot"></div>ผู้ติดตาม 61,065 คน</div>
+    <div class="meta-item"><div class="meta-dot"></div>Focus: Organic Performance</div>
+    <div class="meta-item"><div class="meta-dot"></div>Generated: 7 May 2026</div>
+  </div>
+</div>
+
+<div class="report-body">
+
+<!-- ═══ SECTION 1 ═══ -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-num">1</div>
+    <div><div class="section-title">สรุปภาพรวม สำหรับผู้บริหาร</div><div class="section-sub">Executive Summary</div></div>
+  </div>
+  <div class="verdict-row" style="margin-bottom:18px">
+    <div class="verdict-item"><div class="verdict-icon">📈</div><div class="verdict-label">ภาพรวมเดือนนี้</div><div class="verdict-value" style="color:var(--up)">Growth Month</div><div class="verdict-change up">เติบโตทุกมิติหลัก</div></div>
+    <div class="verdict-item"><div class="verdict-icon">🔥</div><div class="verdict-label">จุดเด่น</div><div class="verdict-value">Organic Surge</div><div class="verdict-change up">Views Organic +127.8%</div></div>
+    <div class="verdict-item"><div class="verdict-icon">⚠️</div><div class="verdict-label">จุดระวัง</div><div class="verdict-value" style="color:var(--down)">Response Rate</div><div class="verdict-change down">อัตราตอบ Inbox ลด 37.8%</div></div>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card highlight"><h3>🏆 ผลลัพธ์เด่นที่สุด</h3><p>รอบนี้ถือเป็น <strong>เดือนที่แข็งแกร่งที่สุด</strong>ในรอบ 4 เดือน Engagement พุ่ง <strong>+44.6%</strong> และ Followers เพิ่ม <strong>+1,293 คน (2.16%)</strong> สูงสุดในรอบปี สะท้อนว่ากลยุทธ์ "น้ำมันแพง ติดแก๊สคุ้ม" ได้ผลดีมาก</p></div>
+    <div class="exec-card"><h3>💡 ปัจจัยความสำเร็จ</h3><p>กระแสราคาน้ำมันพุ่งสูง ทำให้ <strong>Organic Reels + Text Post</strong> ได้รับความสนใจมาก Views Organic เพิ่ม <strong>+127.8%</strong> และ Inbox เพิ่ม <strong>+68.2%</strong></p></div>
+    <div class="exec-card"><h3>📌 สิ่งที่ต้องแก้ไข</h3><p>อัตราตอบ Inbox ลดเหลือ <strong>45.9%</strong> (ลด 37.8%) ทั้งที่ Inbox เพิ่มขึ้นมาก <strong>ทีมขาดทรัพยากรรองรับ lead</strong> ควรเพิ่มกำลังคนหรือใช้ Chatbot</p></div>
+    <div class="exec-card"><h3>🎯 คำแนะนำผู้บริหาร</h3><p>ควร <strong>รักษา momentum</strong> คอนเทนต์กระแสน้ำมัน พร้อมกัน <strong>ลงทุนระบบตอบ Inbox</strong> เพราะ Lead คุณภาพสูงกำลังรอการปิดขาย</p></div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2 ═══ -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-num">2</div>
+    <div><div class="section-title">Facebook Overview</div><div class="section-sub">27 มี.ค.–25 เม.ย. 2569 vs 26 ก.พ.–27 มี.ค.69</div></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card views"><div class="kpi-label">Views รวม</div><div class="kpi-value">1.60M</div><div class="kpi-change up">▲ +23.8%</div><div class="kpi-sub">จาก 1,233,651</div></div>
+    <div class="kpi-card engagement"><div class="kpi-label">Engagement</div><div class="kpi-value">8,157</div><div class="kpi-change up">▲ +44.6%</div><div class="kpi-sub">จาก 5,275 ครั้ง</div></div>
+    <div class="kpi-card reach"><div class="kpi-label">Followers</div><div class="kpi-value">61,065</div><div class="kpi-change up">▲ +1,293 คน</div><div class="kpi-sub">+2.16% สูงสุดในรอบปี</div></div>
+    <div class="kpi-card followers"><div class="kpi-label">Link Clicks</div><div class="kpi-value">18,223</div><div class="kpi-change up">▲ +5.5%</div><div class="kpi-sub">จาก 16,572 ครั้ง</div></div>
+    <div class="kpi-card inbox"><div class="kpi-label">Page Visits</div><div class="kpi-value">39,976</div><div class="kpi-change up">▲ +100.2%</div><div class="kpi-sub">จาก 18,873 ครั้ง</div></div>
+  </div>
+  <div class="table-wrap">
+    <div class="tbl-scroll">
+    <table class="comparison-table">
+      <thead><tr><th>ตัวชี้วัด</th><th>ม.ค.69</th><th>ก.พ.69</th><th>มี.ค.69</th><th>เม.ย.69 ★</th><th>vs รอบก่อน</th></tr></thead>
+      <tbody>
+        <tr class="section-row"><td colspan="6">📊 Followers & การติดตาม</td></tr>
+        <tr><td class="row-label">Followers รวม</td><td>59,289</td><td>59,349</td><td>59,772</td><td><strong style="color:#fff">61,065</strong></td><td><span class="badge-up">▲ +2.16%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— ผู้ติดตามใหม่ (สุทธิ)</td><td>270</td><td>403</td><td>440</td><td><strong style="color:var(--up)">1,368</strong></td><td><span class="badge-up">▲ +210.9%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— เลิกติดตาม</td><td>72</td><td>83</td><td>87</td><td>179</td><td><span class="badge-down">▲ +105.7%</span></td></tr>
+        <tr class="section-row"><td colspan="6">👁 Views & การรับชม</td></tr>
+        <tr><td class="row-label">Views รวม</td><td>1,191,269</td><td>1,265,865</td><td>1,233,651</td><td><strong style="color:#fff">1,596,549</strong></td><td><span class="badge-up">▲ +23.8%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— จาก Organic</td><td>133,169</td><td>170,479</td><td>152,526</td><td><strong style="color:var(--up)">385,871</strong></td><td><span class="badge-up">▲ +127.8%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— จากโฆษณา</td><td>1,058,100</td><td>1,095,386</td><td>1,081,912</td><td>1,210,678</td><td><span class="badge-up">▲ +8.1%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— ดูนาน 3 วินาที</td><td>279,605</td><td>253,244</td><td>153,119</td><td>163,198</td><td><span class="badge-up">▲ +1.6%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— ดูนาน 1 นาที</td><td>8,944</td><td>8,923</td><td>6,882</td><td><strong style="color:var(--up)">11,065</strong></td><td><span class="badge-up">▲ +55%</span></td></tr>
+        <tr class="section-row"><td colspan="6">💬 Engagement & Inbox</td></tr>
+        <tr><td class="row-label">Engagement รวม</td><td>4,535</td><td>4,578</td><td>5,275</td><td><strong style="color:#fff">8,157</strong></td><td><span class="badge-up">▲ +44.6%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— Reactions</td><td>4,033</td><td>3,977</td><td>4,591</td><td>6,999</td><td><span class="badge-up">▲ +52.4%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— Comments</td><td>332</td><td>414</td><td>472</td><td>828</td><td><span class="badge-up">▲ +75.4%</span></td></tr>
+        <tr class="sub-row"><td class="row-label">— Shares</td><td>170</td><td>187</td><td>219</td><td>330</td><td><span class="badge-up">▲ +50.7%</span></td></tr>
+        <tr><td class="row-label">ทัก Inbox รวม</td><td>972</td><td>1,245</td><td>1,868</td><td><strong style="color:var(--up)">3,226</strong></td><td><span class="badge-up">▲ +65.9%</span></td></tr>
+        <tr><td class="row-label" style="color:var(--down)">อัตราตอบกลับ Inbox</td><td>69.5%</td><td>83.5%</td><td>74.5%</td><td><strong style="color:var(--down)">45.9%</strong></td><td><span class="badge-down">▼ -37.8%</span></td></tr>
+        <tr><td class="row-label">การเข้าชมเพจ</td><td>11,886</td><td>15,279</td><td>18,873</td><td><strong style="color:var(--up)">39,976</strong></td><td><span class="badge-up">▲ +100.2%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3 ═══ -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-num">3</div>
+    <div><div class="section-title">Facebook Content Overview Performance</div><div class="section-sub">Focus: Organic Only | 27 มี.ค.–25 เม.ย. 2569</div></div>
+  </div>
+  <div class="content-type-grid">
+    <div class="ct-card"><h4>📦 โพสต์ที่เผยแพร่</h4>
+      <div class="ct-row"><span class="ct-name">รูปภาพ</span><span class="ct-val">16</span></div>
+      <div class="ct-row"><span class="ct-name">Reels</span><span class="ct-val">13 (+44%)</span></div>
+      <div class="ct-row"><span class="ct-name">ข้อความ</span><span class="ct-val">5</span></div>
+      <div class="ct-row"><span class="ct-name">สตอรี่</span><span class="ct-val">15</span></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">รวมเพิ่ม +14% จากรอบก่อน</div>
+    </div>
+    <div class="ct-card"><h4>👁 Views ตามประเภท</h4>
+      <div class="ct-row"><span class="ct-name">Reels</span><span class="ct-val">620,796</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:43.7%;background:var(--accent2)"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:8px">43.7% (ลด 9.9%)</div>
+      <div class="ct-row"><span class="ct-name">รูปภาพ Single</span><span class="ct-val">317,924</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:22.6%;background:#ec4899"></div></div>
+      <div style="font-size:10px;color:var(--up);margin-bottom:8px">22.6% ⬆️ +15.8%</div>
+      <div class="ct-row"><span class="ct-name">ลิงก์</span><span class="ct-val">367,440 (26.1%)</span></div>
+    </div>
+    <div class="ct-card"><h4>💬 Engagement ตามประเภท</h4>
+      <div class="ct-row"><span class="ct-name">Reels</span><span class="ct-val">5,316 (65.3%)</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:65%;background:var(--accent2)"></div></div>
+      <div style="margin-bottom:8px"></div>
+      <div class="ct-row"><span class="ct-name">รูปภาพ Single</span><span class="ct-val">1,072 (13.2%)</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:13%;background:#ec4899"></div></div>
+      <div style="font-size:10px;color:var(--up);margin-bottom:8px">⬆️ +6.8%</div>
+      <div class="ct-row"><span class="ct-name">ข้อความ</span><span class="ct-val">674 (8.3%)</span></div>
+    </div>
+    <div class="ct-card"><h4>🔄 Organic vs Paid (Views)</h4>
+      <div class="ct-row"><span class="ct-name">🌱 Organic</span><span class="ct-val" style="color:var(--up)">385,871</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:24%;background:var(--up)"></div></div>
+      <div style="font-size:10px;color:var(--up);margin-bottom:10px">24% — <strong>+127.8% ⬆️⬆️</strong></div>
+      <div class="ct-row"><span class="ct-name">📢 โฆษณา</span><span class="ct-val" style="color:var(--accent)">1,210,678</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:76%;background:var(--accent)"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:10px">76% — +8.1%</div>
+      <div style="background:rgba(16,185,129,.1);border-radius:8px;padding:8px;font-size:11px;color:var(--muted2)">ดู 1 นาที Organic: <strong style="color:var(--up)">9,848 ครั้ง</strong> (+452%!)</div>
+    </div>
+  </div>
+  <div class="insight-box">
+    <h4>🔎 Content Organic Insights</h4>
+    <ul>
+      <li><strong>Organic Views ทะยาน +127.8%</strong> สะท้อนว่าคอนเทนต์ถูก Algorithm ชื่นชอบ โดยเฉพาะโพสต์กระแสน้ำมันแพง</li>
+      <li>เวลารับชมรวม (Watch Time) เพิ่ม <strong>+22.2%</strong> เป็น 50 วัน 16 ชม. สะท้อนคุณภาพที่ดีขึ้น</li>
+      <li>สัดส่วนผู้ติดตามที่ดู <strong>เพิ่มเป็น 21.3%</strong> (จาก 16%) แสดงฐานแฟนเพจเริ่มมีส่วนร่วมมากขึ้น</li>
+      <li>รูปภาพ Single Photo โตก้าวกระโดด Views <strong>+15.8%</strong> และ Engagement <strong>+6.8%</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4 ═══ -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-num">4</div>
+    <div><div class="section-title">Top 5 — Strategic Performance Score</div><div class="section-sub">Organic Only (32 โพสต์) | Awareness 30% + Engagement 35% + Conversion 35%</div></div>
+  </div>
+  <div class="insight-box formula-box" style="margin-bottom:18px">
+    <h4>📐 วิธีคำนวณ Strategic Score</h4>
+    <ul>
+      <li><strong>Awareness 30%:</strong> Log-normalize Views + Reach — ลด Outlier วัดพลัง Organic แท้จริง</li>
+      <li><strong>Engagement 35%:</strong> ER by Views 50% + ER by Reach 30% + Normalized Engagement 20%</li>
+      <li><strong>Conversion 35%:</strong> Link Clicks 60% + Saves 40% — วัด Intent ใกล้การตัดสินใจซื้อ</li>
+    </ul>
+  </div>
+  <div class="cards-list">
+
+<div class="card gold" style="border-color:rgba(245,158,11,0.5);background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,var(--surface) 100%);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#000;">1</div>
+    <div class="card-title-area">
+      <h4 class="card-title">LNG จุดเปลี่ยนพลังงานทางเลือก ธุรกิจขนส่งต้อง "ปรับตัว"</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:57 นาที</span>
+        <span class="tag t-date">📅 3 เม.ย. 69 · 11:15</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#f59e0b;color:#f59e0b;">
+      <div class="score-n">S</div>
+      <div class="score-pts">69.64</div>
+      <div class="score-lbl">Strategic<br>Champion</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">23,285</div><div class="m-lbl">Views</div></div><div class="m-item"><div class="m-val">21,420</div><div class="m-lbl">Reach</div></div><div class="m-item"><div class="m-val">387</div><div class="m-lbl">Engagement</div></div><div class="m-item"><div class="m-val">1.66%</div><div class="m-lbl">ER/Views</div></div><div class="m-item"><div class="m-val">1.81%</div><div class="m-lbl">ER/Reach</div></div><div class="m-item"><div class="m-val">33</div><div class="m-lbl">Shares</div></div><div class="m-item"><div class="m-val">20</div><div class="m-lbl">Saves★</div></div><div class="m-item"><div class="m-val">2,738</div><div class="m-lbl">ดู 1 นาที</div></div>
+  </div>
+  <div class="why-box"><b style="color:#f59e0b">Why #1 Strategic:</b> ครองทั้ง 3 มิติ — Views/Reach สูงสุดในรอบ, Engagement 387 + Shares 33, Saves 20 สูงสุด ตอบโจทย์กลุ่มธุรกิจขนส่ง</div>
+  <a href="https://www.facebook.com/reel/863759803389192/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card silver" style="border-color:rgba(148,163,184,0.4);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#94a3b8,#cbd5e1);color:#000;">2</div>
+    <div class="card-title-area">
+      <h4 class="card-title">จองติดแก๊ส หงษ์ทองแก๊ส ล็อคราคาเดิม ก่อนปรับขึ้น 31 มี.ค. 2569</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 2:23 นาที</span>
+        <span class="tag t-date">📅 31 มี.ค. 69 · 14:56</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#3b82f6;color:#3b82f6;">
+      <div class="score-n">A+</div>
+      <div class="score-pts">58.43</div>
+      <div class="score-lbl">Conversion<br>King</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">7,662</div><div class="m-lbl">Views</div></div><div class="m-item"><div class="m-val">6,258</div><div class="m-lbl">Reach</div></div><div class="m-item"><div class="m-val">89</div><div class="m-lbl">Engagement</div></div><div class="m-item"><div class="m-val">1.16%</div><div class="m-lbl">ER/Views</div></div><div class="m-item"><div class="m-val">1.42%</div><div class="m-lbl">ER/Reach</div></div><div class="m-item"><div class="m-val">33</div><div class="m-lbl">Link Clicks★</div></div><div class="m-item"><div class="m-val">475</div><div class="m-lbl">ดู 1 นาที</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #2 Strategic:</b> Link Clicks 33 ครั้ง สูงที่สุดในทุกโพสต์ Urgency + ล็อคราคา = คนคลิกทันที Distribution 2.0x</div>
+  <a href="https://www.facebook.com/reel/1454263196361410/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card bronze" style="border-color:rgba(180,93,9,0.4);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#b45309,#d97706);color:#fff;">3</div>
+    <div class="card-title-area">
+      <h4 class="card-title">เน้นคุ้มต้อง Prins Technomax ตัวจบคนงบกลาง! ⛽️ มั่นใจคุณภาพมาตรฐานสูง</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 2:29 นาที</span>
+        <span class="tag t-date">📅 22 เม.ย. 69 · 10:05</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#3b82f6;color:#3b82f6;">
+      <div class="score-n">A</div>
+      <div class="score-pts">55.10</div>
+      <div class="score-lbl">Engagement<br>Champion</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">3,596</div><div class="m-lbl">Views</div></div><div class="m-item"><div class="m-val">3,216</div><div class="m-lbl">Reach</div></div><div class="m-item"><div class="m-val">96</div><div class="m-lbl">Engagement</div></div><div class="m-item"><div class="m-val">2.67%</div><div class="m-lbl">ER/Views★</div></div><div class="m-item"><div class="m-val">2.99%</div><div class="m-lbl">ER/Reach★</div></div><div class="m-item"><div class="m-val">357</div><div class="m-lbl">ดู 1 นาที</div></div><div class="m-item"><div class="m-val">9.93%</div><div class="m-lbl">Retention</div></div>
+  </div>
+  <div class="why-box"><b style="color:#f43f5e">Why #3 Strategic:</b> ER by Views 2.67% + ER by Reach 2.99% สูงสุดในกลุ่ม Reels Retention 9.93% — คนดูจนจบสูงมาก</div>
+  <a href="https://www.facebook.com/reel/958056983251167/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card " style="">
+  <div class="card-top">
+    <div class="rank-num" style="background:var(--surface2);color:#94a3b8;">4</div>
+    <div class="card-title-area">
+      <h4 class="card-title">Prins VSI-3 DI 💙 ติดแก๊สระบบฉีดตรง เทคโนโลยี "ดีที่สุด" ที่คุณพิสูจน์ได้</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:30 นาที</span>
+        <span class="tag t-date">📅 22 เม.ย. 69 · 9:01</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#10b981;color:#10b981;">
+      <div class="score-n">A−</div>
+      <div class="score-pts">54.99</div>
+      <div class="score-lbl">Strong<br>Performer</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">3,319</div><div class="m-lbl">Views</div></div><div class="m-item"><div class="m-val">2,892</div><div class="m-lbl">Reach</div></div><div class="m-item"><div class="m-val">85</div><div class="m-lbl">Engagement</div></div><div class="m-item"><div class="m-val">2.56%</div><div class="m-lbl">ER/Views</div></div><div class="m-item"><div class="m-val">2.94%</div><div class="m-lbl">ER/Reach</div></div><div class="m-item"><div class="m-val">4</div><div class="m-lbl">Saves</div></div><div class="m-item"><div class="m-val">251</div><div class="m-lbl">ดู 1 นาที</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #4 Strategic:</b> ER by Reach 2.94% + Saves 4 + Shares 6 คนบันทึกไว้ดูทีหลัง = Purchase Intent สูง</div>
+  <a href="https://www.facebook.com/reel/1351325557135886/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card " style="">
+  <div class="card-top">
+    <div class="rank-num" style="background:var(--surface2);color:#94a3b8;">5</div>
+    <div class="card-title-area">
+      <h4 class="card-title">เตรียมพบกับ รีวิว ติดแก๊ส Land Cruiser FJ เร็วๆ นี้ ที่หงษ์ทองแก๊ส 🚗✨</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:25 นาที</span>
+        <span class="tag t-date">📅 11 เม.ย. 69 · 9:30</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#10b981;color:#10b981;">
+      <div class="score-n">B+</div>
+      <div class="score-pts">52.12</div>
+      <div class="score-lbl">Balanced<br>Performer</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">5,244</div><div class="m-lbl">Views</div></div><div class="m-item"><div class="m-val">4,219</div><div class="m-lbl">Reach</div></div><div class="m-item"><div class="m-val">93</div><div class="m-lbl">Engagement</div></div><div class="m-item"><div class="m-val">1.77%</div><div class="m-lbl">ER/Views</div></div><div class="m-item"><div class="m-val">2.20%</div><div class="m-lbl">ER/Reach</div></div><div class="m-item"><div class="m-val">10</div><div class="m-lbl">Link Clicks</div></div><div class="m-item"><div class="m-val">311</div><div class="m-lbl">ดู 1 นาที</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #5 Strategic:</b> Link Clicks 10 + Engagement 93 Balance ดีทุกด้าน Teaser Content สร้าง Curiosity Distribution 1.6x</div>
+  <a href="https://www.facebook.com/reel/959662339975715/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5 ═══ -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-num">5</div>
+    <div><div class="section-title">Top 5 — Organic / Quality Score</div><div class="section-sub">Organic Only | ER by Reach 40% + Share 20% + Comment 15% + Save/Link 15% + Retention 10%</div></div>
+  </div>
+  <div class="insight-box formula-box2" style="margin-bottom:18px">
+    <h4>📐 วิธีคำนวณ Quality Score</h4>
+    <ul>
+      <li><strong>ER by Reach 40%:</strong> (Engagement ÷ Reach) × 100 — วัดคนที่เห็นจริงๆ มีส่วนร่วมแค่ไหน</li>
+      <li><strong>Share Rate 20%:</strong> (Shares ÷ Reach) × 100 — การแพร่กระจายปากต่อปาก</li>
+      <li><strong>Comment Rate 15%:</strong> (Comments ÷ Reach) × 100 — วัดการสร้าง Conversation</li>
+      <li><strong>Save/Link Intent 15%:</strong> (Saves + Link Clicks) ÷ Reach — Intent ใกล้ซื้อ</li>
+      <li><strong>View Retention 10%:</strong> ดู 1 นาที ÷ Views — Watch Quality (เฉพาะ Reels/VDO)</li>
+    </ul>
+  </div>
+  <div class="cards-list">
+
+<div class="card gold" style="border-color:rgba(245,158,11,0.5);background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,var(--surface) 100%);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#000;">1</div>
+    <div class="card-title-area">
+      <h4 class="card-title">Prins VSI-3 DI 💙 ติดแก๊สระบบฉีดตรง เทคโนโลยี "ดีที่สุด" ที่คุณพิสูจน์ได้</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:30 นาที</span>
+        <span class="tag t-date">📅 22 เม.ย. 69 · 9:01</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#f59e0b;color:#f59e0b;">
+      <div class="score-n">Q+</div>
+      <div class="score-pts">74.60</div>
+      <div class="score-lbl">Best Quality<br>Content</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">2.94%</div><div class="m-lbl">ER by Reach★★</div></div><div class="m-item"><div class="m-val">0.207%</div><div class="m-lbl">Share Rate</div></div><div class="m-item"><div class="m-val">0.104%</div><div class="m-lbl">Comment Rate</div></div><div class="m-item"><div class="m-val">0.173%</div><div class="m-lbl">Save+Link</div></div><div class="m-item"><div class="m-val">7.56%</div><div class="m-lbl">Retention★</div></div>
+  </div>
+  <div class="why-box"><b style="color:#f59e0b">Why #1 Quality:</b> ER by Reach 2.94% + Retention 7.56% — สมดุลทุกมิติ คนดูจนจบ 251/3,319 Views + Saves 4 + Shares 6</div>
+  <a href="https://www.facebook.com/reel/1351325557135886/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card silver" style="border-color:rgba(148,163,184,0.4);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#94a3b8,#cbd5e1);color:#000;">2</div>
+    <div class="card-title-area">
+      <h4 class="card-title">เน้นคุ้มต้อง Prins Technomax ตัวจบคนงบกลาง! ⛽️ มั่นใจคุณภาพมาตรฐานสูง</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 2:29 นาที</span>
+        <span class="tag t-date">📅 22 เม.ย. 69 · 10:05</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#f59e0b;color:#f59e0b;">
+      <div class="score-n">Q</div>
+      <div class="score-pts">69.61</div>
+      <div class="score-lbl">High Quality<br>Retention</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">2.99%</div><div class="m-lbl">ER by Reach★★</div></div><div class="m-item"><div class="m-val">0.093%</div><div class="m-lbl">Share Rate</div></div><div class="m-item"><div class="m-val">0.187%</div><div class="m-lbl">Comment Rate</div></div><div class="m-item"><div class="m-val">0.093%</div><div class="m-lbl">Save+Link</div></div><div class="m-item"><div class="m-val">9.93%</div><div class="m-lbl">Retention★★</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #2 Quality:</b> Retention 9.93% สูงสุดในกลุ่ม (357/3,596 Views) + ER by Reach 2.99% คนดูจนจบและมีส่วนร่วมสูง</div>
+  <a href="https://www.facebook.com/reel/958056983251167/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card bronze" style="border-color:rgba(180,93,9,0.4);">
+  <div class="card-top">
+    <div class="rank-num" style="background:linear-gradient(135deg,#b45309,#d97706);color:#fff;">3</div>
+    <div class="card-title-area">
+      <h4 class="card-title">🚗✨ ติดแก๊ส Ford Raptor ประหยัดสะใจเดือนละหมื่น... โคตรคุ้ม! รีวิวจากผู้ใช้จริง</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 2:55 นาที</span>
+        <span class="tag t-date">📅 21 เม.ย. 69 · 8:51</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#3b82f6;color:#3b82f6;">
+      <div class="score-n">A+</div>
+      <div class="score-pts">63.80</div>
+      <div class="score-lbl">Trust<br>Builder</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">2.26%</div><div class="m-lbl">ER by Reach</div></div><div class="m-item"><div class="m-val">0.177%</div><div class="m-lbl">Share Rate★</div></div><div class="m-item"><div class="m-val">0.106%</div><div class="m-lbl">Comment Rate</div></div><div class="m-item"><div class="m-val">0.247%</div><div class="m-lbl">Save+Link★</div></div><div class="m-item"><div class="m-val">7.94%</div><div class="m-lbl">Retention</div></div>
+  </div>
+  <div class="why-box"><b style="color:#f43f5e">Why #3 Quality:</b> Save+Link 0.247% สูงสุดทั้งรอบ (Saves 4 + Link 3/Reach 2,831) รีวิวจริงทำให้คน "ต้องเก็บไว้" + Retention 7.94%</div>
+  <a href="https://www.facebook.com/reel/2460987707674768/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card " style="">
+  <div class="card-top">
+    <div class="rank-num" style="background:var(--surface2);color:#94a3b8;">4</div>
+    <div class="card-title-area">
+      <h4 class="card-title">เตรียมพบกับ รีวิว ติดแก๊ส Land Cruiser FJ เร็วๆ นี้ ที่หงษ์ทองแก๊ส 🚗✨</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:25 นาที</span>
+        <span class="tag t-date">📅 11 เม.ย. 69 · 9:30</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#10b981;color:#10b981;">
+      <div class="score-n">A</div>
+      <div class="score-pts">61.18</div>
+      <div class="score-lbl">Teaser<br>Performer</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">2.20%</div><div class="m-lbl">ER by Reach</div></div><div class="m-item"><div class="m-val">0.166%</div><div class="m-lbl">Share Rate</div></div><div class="m-item"><div class="m-val">0.142%</div><div class="m-lbl">Comment Rate</div></div><div class="m-item"><div class="m-val">0.284%</div><div class="m-lbl">Save+Link★</div></div><div class="m-item"><div class="m-val">5.93%</div><div class="m-lbl">Retention</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #4 Quality:</b> Save+Link 0.284% (Link 10 + Saves 2/Reach 4,219) Teaser ทำให้คนคลิกหาข้อมูล Retention 5.93% ดี</div>
+  <a href="https://www.facebook.com/reel/959662339975715/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+
+<div class="card " style="">
+  <div class="card-top">
+    <div class="rank-num" style="background:var(--surface2);color:#94a3b8;">5</div>
+    <div class="card-title-area">
+      <h4 class="card-title">LNG จุดเปลี่ยนพลังงานทางเลือก ธุรกิจขนส่งต้อง "ปรับตัว"</h4>
+      <div class="card-tags">
+        <span class="tag t-type">Reels 1:57 นาที</span>
+        <span class="tag t-date">📅 3 เม.ย. 69 · 11:15</span>
+        <span class="tag t-org">🌱 Organic</span>
+      </div>
+    </div>
+    <div class="score-box" style="border-color:#10b981;color:#10b981;">
+      <div class="score-n">B+</div>
+      <div class="score-pts">58.53</div>
+      <div class="score-lbl">Best Watch<br>Quality</div>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="m-item"><div class="m-val">1.81%</div><div class="m-lbl">ER by Reach</div></div><div class="m-item"><div class="m-val">0.154%</div><div class="m-lbl">Share Rate</div></div><div class="m-item"><div class="m-val">0.089%</div><div class="m-lbl">Comment Rate</div></div><div class="m-item"><div class="m-val">0.117%</div><div class="m-lbl">Save+Link</div></div><div class="m-item"><div class="m-val">11.76%</div><div class="m-lbl">Retention★★★</div></div>
+  </div>
+  <div class="why-box"><b style="color:#94a3b8">Why #5 Quality:</b> Retention 11.76% สูงสุดทั้งรอบ (2,738/23,285 Views) เนื้อหา LNG เชิงลึก ผู้ชมเฉพาะกลุ่มดูจนจบ Watch Quality สูงสุด</div>
+  <a href="https://www.facebook.com/reel/863759803389192/" target="_blank" class="fb-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59L7.76 14.83l1.41 1.41L19 5.41V9h2V3h-7z"/></svg> ดูโพสต์จริงบน Facebook
+  </a>
+</div>
+  </div>
+  <div class="insight-box" style="margin-top:20px">
+    <h4>🎯 สรุป Insights เชิงกลยุทธ์ Content</h4>
+    <ul>
+      <li><strong>Reels ครอง Top 5 ทั้ง Strategic และ Quality</strong> — ทุก 32 โพสต์ล้วน Organic 100% Algorithm ชอบ Reels แบบนี้มาก</li>
+      <li><strong>LNG Content ทำได้ดีทั้ง 2 มิติ</strong> — อันดับ 1 Strategic + อันดับ 5 Quality (Retention 11.76%) ควรทำ Series LNG ต่อเนื่อง</li>
+      <li><strong>Conversion สูงสุด</strong> — Reels ล็อคราคาก่อนปรับขึ้น Link Clicks 33 ครั้ง Urgency + Promotion คือ Formula แรง</li>
+      <li><strong>Saves = Purchase Intent</strong> — VSI-3 DI และ LNG มี Saves สูงสุด แสดงกลุ่มกำลังตัดสินใจ</li>
+      <li><strong>Retention 1 นาที = KPI คุณภาพ</strong> — Technomax 9.93% และ VSI-3 DI 7.56% คือ Template สำหรับโพสต์ต่อไป</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- end report-body -->
+
+<div class="report-footer">
+  หงษ์ทองแก๊ส · Facebook Content Performance Report · 27 Mar–25 Apr 2026 · Organic Focus<br>
+  ข้อมูล: fb_content_performance_master | วิเคราะห์โดย Claude AI
+</div>
+</body>
+</html>
